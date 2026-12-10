@@ -196,8 +196,8 @@ export default function HomePage() {
             </motion.button>
             <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.97 }}
               onClick={() => goto('#transporteurs')}
-              className="flex items-center justify-center gap-2 bg-white/[0.04] border border-white/10 hover:border-white/20 text-white font-semibold text-base px-8 py-4 rounded-2xl transition-all">
-              Devenir transporteur <ChevronDown className="w-5 h-5 text-white/50" />
+              className="flex items-center justify-center gap-2 bg-white/10 border border-white/20 hover:bg-white/15 hover:border-white/30 text-white font-semibold text-base px-8 py-4 rounded-2xl transition-all">
+              Devenir transporteur <ArrowRight className="w-5 h-5" />
             </motion.button>
           </motion.div>
 
@@ -252,7 +252,7 @@ export default function HomePage() {
             ].map(({ Icon, title, badge, badgeCls, desc, active, delay }) => (
               <motion.div key={title} initial={{ opacity: 0, y: 32 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.55, delay }}
                 whileHover={{ scale: 1.02, y: -6 }}
-                className={`relative group p-8 rounded-3xl border cursor-pointer transition-all duration-500 ${active ? 'bg-[#E30613]/5 border-[#E30613]/30 hover:border-[#E30613]/60' : 'bg-white/[0.02] border-white/5 hover:border-white/12'}`}>
+                className={`relative group p-8 rounded-3xl border cursor-pointer transition-all duration-500 ${active ? 'bg-[#E30613]/8 border-[#E30613]/40 hover:border-[#E30613]/60' : 'bg-white/[0.05] border-white/10 hover:border-white/20'}`}>
                 {active && <div className="absolute inset-0 rounded-3xl bg-[#E30613]/4 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />}
                 <div className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold mb-6 ${badgeCls}`}>
                   {active && <span className="w-1.5 h-1.5 rounded-full bg-[#E30613] animate-pulse" />}
