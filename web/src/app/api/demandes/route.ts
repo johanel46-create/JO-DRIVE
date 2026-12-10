@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { supabase } from '@/lib/supabase'
+import { supabase, supabaseReady } from '@/lib/supabase'
 import type { DemandeLanding } from '@/lib/supabase'
 
 // POST /api/demandes — Enregistre une demande depuis le formulaire landing page
 export async function POST(req: NextRequest) {
+  if (!supabaseReady) {
+    return NextResponse.json({ error: 'Base de données non configurée' }, { status: 503 })
+  }
   try {
     const body: DemandeLanding = await req.json()
 
