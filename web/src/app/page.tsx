@@ -213,7 +213,7 @@ export default function HomePage() {
       </section>
 
       {/* STATS */}
-      <section id="stats" className="py-6 border-y border-white/5 bg-white/[0.01]">
+      <section id="stats" className="py-10 border-y border-white/5 bg-white/[0.01]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 lg:grid-cols-4 divide-x divide-white/5">
             {[
@@ -236,7 +236,7 @@ export default function HomePage() {
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="py-28 relative overflow-hidden">
+      <section id="services" className="py-16 relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-[#E30613]/4 blur-[90px] pointer-events-none" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="text-center mb-16">
