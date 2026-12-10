@@ -25,6 +25,7 @@ function Navbar() {
     { label: 'Accueil', href: '#hero' },
     { label: 'Services', href: '#services' },
     { label: 'Comment ça marche', href: '#comment' },
+    { label: 'Tarifs', href: '#tarifs' },
     { label: 'Transporteurs', href: '#transporteurs' },
     { label: 'Contact', href: '#contact' },
   ]
@@ -405,6 +406,106 @@ export default function HomePage() {
       </section>
 
       {/* FORMULAIRE RÉSERVATION */}
+      {/* TARIFS */}
+      <section id="tarifs" className="py-28 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#E30613]/3 to-transparent pointer-events-none" />
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="text-center mb-16">
+            <span className="inline-block text-xs font-semibold text-[#E30613] uppercase tracking-[0.2em] mb-4">Transparence totale</span>
+            <h2 className="text-4xl sm:text-5xl font-black text-white mb-5 tracking-tight">Nos <span className="text-[#E30613]">tarifs</span></h2>
+            <p className="text-white/45 text-lg max-w-xl mx-auto">Prix clairs, sans surprise. Calculés sur la distance, la durée et le type de véhicule adapté à votre besoin.</p>
+            <p className="text-white/25 text-xs mt-3">TVA non applicable — art. 294 du CGI (Guyane française)</p>
+          </motion.div>
+
+          {/* Catégories véhicules */}
+          <div className="mb-16">
+            <h3 className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-6 text-center">Catégories de véhicules</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { icon: '🚗', name: 'Citadine', type: 'Personnes', base: 3, km: 1.10, min: 0.25, minimum: 10, ex: '15 km → ~26 €' },
+                { icon: '🚙', name: 'Berline', type: 'Personnes', base: 5, km: 1.40, min: 0.30, minimum: 15, ex: '15 km → ~34 €' },
+                { icon: '🚐', name: 'SUV / 7 places', type: 'Personnes', base: 6, km: 1.60, min: 0.35, minimum: 18, ex: '15 km → ~39 €' },
+                { icon: '🚚', name: 'Fourgonnette', type: 'Marchandises', base: 20, km: 1.00, min: 0.50, minimum: 30, ex: '15 km → ~48 €' },
+                { icon: '🚛', name: 'Fourgon moyen', type: 'Marchandises', base: 30, km: 1.30, min: 0.60, minimum: 45, ex: '15 km → ~65 €' },
+                { icon: '🚛', name: 'Grand fourgon', type: 'Marchandises', base: 40, km: 1.60, min: 0.70, minimum: 60, ex: '15 km → ~82 €' },
+                { icon: '🏗️', name: 'Camion-benne', type: 'Marchandises', base: 60, km: 2.00, min: 0.90, minimum: 90, ex: '15 km → ~113 €' },
+              ].map((v, i) => (
+                <motion.div key={v.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07, duration: 0.5 }}
+                  className={`relative rounded-2xl border p-5 group hover:border-[#E30613]/40 transition-all duration-300 ${v.type === 'Marchandises' ? 'bg-[#E30613]/5 border-[#E30613]/20' : 'bg-white/[0.03] border-white/8'}`}>
+                  <div className="flex items-start justify-between mb-3">
+                    <span className="text-3xl">{v.icon}</span>
+                    <span className={`text-[10px] font-semibold uppercase tracking-wider px-2 py-1 rounded-full ${v.type === 'Marchandises' ? 'bg-[#E30613]/15 text-[#E30613]' : 'bg-white/8 text-white/40'}`}>{v.type}</span>
+                  </div>
+                  <h4 className="text-white font-bold text-base mb-3">{v.name}</h4>
+                  <div className="space-y-1.5 text-sm">
+                    <div className="flex justify-between text-white/55"><span>Prise en charge</span><span className="text-white font-semibold">{v.base} €</span></div>
+                    <div className="flex justify-between text-white/55"><span>Prix / km</span><span className="text-white font-semibold">{v.km.toFixed(2)} €</span></div>
+                    <div className="flex justify-between text-white/55"><span>Prix / min</span><span className="text-white font-semibold">{v.min.toFixed(2)} €</span></div>
+                    <div className="flex justify-between text-white/55"><span>Minimum</span><span className="text-white font-semibold">{v.minimum} €</span></div>
+                  </div>
+                  <div className="mt-3 pt-3 border-t border-white/8">
+                    <p className="text-[#E30613] text-xs font-semibold">{v.ex}</p>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Trajets courants Guyane */}
+          <div className="mb-10">
+            <h3 className="text-white/50 text-xs font-semibold uppercase tracking-widest mb-6 text-center">Trajets courants en Guyane (estimation citadine)</h3>
+            <div className="rounded-2xl border border-white/8 overflow-hidden">
+              <div className="hidden sm:grid grid-cols-5 gap-4 px-6 py-3 bg-white/[0.03] border-b border-white/5">
+                {['Trajet', 'Distance', 'Durée', 'Prix estimé', 'Gain chauffeur'].map(h => (
+                  <span key={h} className="text-xs font-semibold text-white/30 uppercase tracking-wider">{h}</span>
+                ))}
+              </div>
+              {[
+                { trajet: 'Course courte (Cayenne)', km: 3, min: 8, prix: 10, gain: 6.5 },
+                { trajet: 'Cayenne → Rémire-Montjoly', km: 8, min: 15, prix: 15.6, gain: 8.6 },
+                { trajet: 'Cayenne → Matoury', km: 10, min: 18, prix: 18.5, gain: 9.9 },
+                { trajet: 'Cayenne → Aéroport Félix Éboué ✈️', km: 16, min: 25, prix: 31.9, gain: 17.7, airport: true },
+                { trajet: 'Cayenne → Macouria', km: 20, min: 25, prix: 31.3, gain: 15.3 },
+                { trajet: 'Cayenne → Roura', km: 28, min: 30, prix: 41.3, gain: 19.4 },
+                { trajet: 'Cayenne → Kourou', km: 62, min: 55, prix: 91, gain: 42.7 },
+                { trajet: 'Cayenne → Saint-Laurent-du-Maroni', km: 255, min: 210, prix: 395, gain: 192 },
+              ].map((t, i) => (
+                <div key={t.trajet} className={`grid grid-cols-2 sm:grid-cols-5 gap-4 px-6 py-4 border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors ${i % 2 === 0 ? '' : 'bg-white/[0.015]'}`}>
+                  <div className="col-span-2 sm:col-span-1">
+                    <span className="text-sm text-white font-medium">{t.trajet}</span>
+                    {t.airport && <span className="ml-2 text-[10px] bg-[#E30613]/15 text-[#E30613] px-1.5 py-0.5 rounded">+5€ aéroport</span>}
+                  </div>
+                  <span className="text-sm text-white/50">{t.km} km</span>
+                  <span className="text-sm text-white/50">~{t.min} min</span>
+                  <span className="text-sm text-white font-bold">{t.prix.toFixed(0)} €</span>
+                  <span className="text-sm text-green-400/70">{t.gain.toFixed(0)} € net</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Majorations */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+            {[
+              { label: 'Nuit (21h–6h)', value: '+20%', icon: '🌙' },
+              { label: 'Dimanche & jours fériés', value: '+10%', icon: '📅' },
+              { label: 'Supplément aéroport', value: '+5 €', icon: '✈️' },
+              { label: 'Attente (au-delà de 5 min)', value: '0,40 €/min', icon: '⏱️' },
+            ].map(m => (
+              <div key={m.label} className="flex items-center gap-3 bg-white/[0.03] border border-white/8 rounded-xl px-4 py-3">
+                <span className="text-xl">{m.icon}</span>
+                <div>
+                  <p className="text-white font-bold text-sm">{m.value}</p>
+                  <p className="text-white/40 text-xs">{m.label}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="text-center text-white/25 text-xs">Les tarifs affichés sont des estimations à titre indicatif. Le prix final dépend de la distance réelle, de la durée et des conditions au moment de la course. Longues distances (au-delà de 40 km) : majoration de 25 % sur le prix au km pour compenser le retour à vide.</p>
+        </div>
+      </section>
+
       <section id="reserver" className="py-28 relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgba(227,6,19,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(227,6,19,0.025) 1px,transparent 1px)', backgroundSize: '50px 50px' }} />
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#E30613]/4 to-transparent pointer-events-none" />
