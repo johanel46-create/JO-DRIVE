@@ -466,9 +466,9 @@ export default function HomePage() {
                 { trajet: 'Cayenne → Matoury', km: 10, min: 18, prix: 18.5, gain: 9.9 },
                 { trajet: 'Cayenne → Aéroport Félix Éboué ✈️', km: 16, min: 25, prix: 31.9, gain: 17.7, airport: true },
                 { trajet: 'Cayenne → Macouria', km: 20, min: 25, prix: 31.3, gain: 15.3 },
-                { trajet: 'Cayenne → Roura', km: 28, min: 30, prix: 41.3, gain: 19.4 },
-                { trajet: 'Cayenne → Kourou', km: 62, min: 55, prix: 91, gain: 42.7 },
-                { trajet: 'Cayenne → Saint-Laurent-du-Maroni', km: 255, min: 210, prix: 395, gain: 192 },
+                { trajet: 'Cayenne → Roura', km: 28, min: 30, prix: 39, gain: 31.2 },
+                { trajet: 'Cayenne → Kourou', km: 62, min: 55, prix: 65, gain: 52 },
+                { trajet: 'Cayenne → Saint-Laurent-du-Maroni', km: 255, min: 210, prix: 95, gain: 76 },
               ].map((t, i) => (
                 <div key={t.trajet} className={`grid grid-cols-2 sm:grid-cols-5 gap-4 px-6 py-4 border-b border-white/5 last:border-0 hover:bg-white/[0.02] transition-colors ${i % 2 === 0 ? '' : 'bg-white/[0.015]'}`}>
                   <div className="col-span-2 sm:col-span-1">
